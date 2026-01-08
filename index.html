@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Slogan Contest</title>
+
+    <style>
+        body {
+            font-family: Comic Sans MS, cursive;
+            background: linear-gradient(to right, #ffecd2, #fcb69f);
+            padding: 20px;
+        }
+
+        .box {
+            background: white;
+            padding: 25px;
+            max-width: 650px;
+            margin: auto;
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            text-align: center;
+            color: #ff5722;
+        }
+
+        label {
+            font-weight: bold;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0 15px;
+            border-radius: 10px;
+            border: 2px solid #ffa726;
+        }
+
+        textarea {
+            height: 120px;
+            resize: none;
+        }
+
+        .topics {
+            background: #fff3e0;
+            padding: 15px;
+            border-radius: 15px;
+            margin-bottom: 15px;
+        }
+
+        button {
+            background: #4caf50;
+            color: white;
+            font-size: 18px;
+            padding: 12px;
+            border: none;
+            border-radius: 15px;
+            width: 100%;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #388e3c;
+        }
+
+        canvas {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+    <h1>🌟 Student Slogan Contest 🌟</h1>
+
+    <form id="studentForm">
+        <label>Student Name</label>
+        <input name="studentName" id="studentName" required>
+
+        <label>Parent 1 Name</label>
+        <input name="parent1" id="parent1" required>
+
+        <label>Parent 2 Name</label>
+        <input name="parent2" id="parent2">
+
+        <label>Email ID</label>
+        <input type="email" name="email" id="email" required>
+
+        <label>Parent 1 Contact Number</label>
+        <input name="contact1" id="contact1" required>
+
+        <label>Parent 2 Contact Number</label>
+        <input name="contact2" id="contact2">
+
+        <div class="topics">
+            <label>Choose a Topic</label><br>
+            <input type="radio" name="topic" value="Healthy Life" checked>
+            Healthy Life 🥗<br>
+            <input type="radio" name="topic" value="My Visit to the Hospital">
+            My Visit to the Hospital 🏥
+        </div>
+
+        <label>Write Your Slogan</label>
+        <textarea name="slogan" id="slogan" required></textarea>
+
+        <button type="submit">🎉 Submit & Download Certificate 🎉</button>
+    </form>
+</div>
+
+<canvas id="certificate" width="1000" height="700"></canvas>
+
+<script>
+const form = document.getElementById("studentForm");
+
+form.addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    // 🔹 Get student name
+    const studentName = document.getElementById("studentName").value;
+
+    // 🔹 Create Certificate
+    const canvas = document.getElementById("certificate");
+    const ctx = canvas.getContext("2d");
+
+    ctx.fillStyle = "#fff8e1";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    ctx.fillStyle = "#ff6f00";
+    ctx.font = "50px Comic Sans MS";
+    ctx.fillText("Certificate of Participation", 200, 150);
+
+    ctx.font = "36px Comic Sans MS";
+    ctx.fillStyle = "#000";
+    ctx.fillText("This certificate is proudly awarded to", 200, 260);
+
+    ctx.font = "60px Comic Sans MS";
+    ctx.fillStyle = "#2e7d32";
+    ctx.fillText(studentName, 300, 360);
+
+    ctx.font = "32px Comic Sans MS";
+    ctx.fillStyle = "#000";
+    ctx.fillText("For participating in the Slogan Writing Contest", 180, 460);
+
+    // 🔹 Download certificate
+    const link = document.createElement("a");
+    link.download = "Certificate.png";
+    link.href = canvas.toDataURL("image/png");
+    link.click();
+
+    // 🔹 Send data to Google Sheets
+    https://script.google.com/macros/s/AKfycbw2LGXO4irixTE9DOxdCxZXz6N-my4iAwyOqYGpwCsvlW1IyKZTXQyM2OD0TvrUsnj9qg/exec
+        method: "POST",
+        body: new FormData(form)
+    })
+    .then(() => {
+        alert("✅ Form submitted successfully!");
+        form.reset();
+    })
+    .catch(() => {
+        alert("❌ Error submitting form.");
+    });
+});
+</script>
+
+</body>
+</html>
